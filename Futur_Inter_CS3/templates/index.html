@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Secure File Upload</h4>
+            </div>
+            <div class="card-body">
+                <p class="card-text">
+                    Upload your file securely. It will be encrypted with AES-256 encryption before storage.
+                    Only those with the download link will be able to access the file.
+                </p>
+                
+                <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data" id="uploadForm">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select file to upload (max 16MB):</label>
+                        <input class="form-control" type="file" id="file" name="file" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="uploadBtn">
+                        <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                        Upload & Encrypt
+                    </button>
+                </form>
+                
+                <div class="mt-4">
+                    <h5>How it works:</h5>
+                    <ol>
+                        <li>Select a file to upload</li>
+                        <li>We'll encrypt it with AES-256 encryption</li>
+                        <li>You'll receive a secure download link</li>
+                        <li>Share the link to allow file downloads</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
